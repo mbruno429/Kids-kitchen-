@@ -31,7 +31,7 @@ window.STORE = (function () {
     { id: 'n80', icon: '👑', name: '80 dishes', need: 80 }, { id: 'all', icon: '🏆', name: 'Every dish', need: RECIPES.length || 97 },
   ].concat(CATS.map(c => ({ id: 'cat-' + c[2], icon: c[1], name: 'All of ' + c[0], cat: c[0] })));
 
-  const blankOpts = () => ({ voice: true, sfx: true, music: true, wash: true, tips: true, crispy: true, hide: {} });
+  const blankOpts = () => ({ voice: true, sfx: true, music: true, wash: true, tips: true, crispy: true, extra: true, hide: {} });
   const blank = () => ({ stars: {}, hearts: {}, order: null, opts: blankOpts() });
   let save = blank();
   try {

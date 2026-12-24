@@ -135,7 +135,8 @@
 
     head('Cooking');
     box.append(opt('wash', 'Wash hands first', 'Every recipe starts at the sink.'));
-    box.append(opt('tips', '“Ask a grown-up” reminders', 'Said when a recipe uses the stove, the oven or a knife.'));
+    box.append(opt('extra', 'Extra kitchen steps', 'Rinsing, peeling, grating, rising dough and more. Turn this off for shorter recipes.'));
+    box.append(opt('tips', '“Ask a grown-up” reminders', 'Said when a recipe uses the stove, the oven, hot water or something sharp.'));
     box.append(opt('crispy', 'Food can get a little crispy', 'If the heat is left on too long. Turn this off for the youngest cooks: the heat then turns off by itself.'));
 
     head('Cookbook sections');

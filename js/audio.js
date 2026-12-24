@@ -139,6 +139,9 @@ window.SFX = (function () {
     tick() { noise({ f: 2600, q: 6, d: 0.02, v: 0.5 }); },
     tock() { noise({ f: 1700, q: 6, d: 0.022, v: 0.45 }); },
     // washing hands
+    peel() { noise({ f: 1500, f1: 3200, q: 2, d: 0.2, v: 0.4, a: 0.03 }); },
+    grate() { [0, 0.05, 0.1, 0.15, 0.2].forEach((t, i) => noise({ f: 2400 + i * 160, q: 3, d: 0.035, v: 0.4, t })); },
+    blend() { tone({ f: 150, f1: 210, d: 0.3, type: 'sawtooth', v: 0.16, a: 0.04 }); noise({ f: 900, f1: 1300, d: 0.3, v: 0.25, a: 0.04 }); },
     scrub() { [0, 0.11, 0.22].forEach((t, i) => noise({ f: 2300, f1: 3500, q: 3, d: 0.08, v: i === 1 ? 0.22 : 0.3, t })); tone({ f: 880, f1: 1250, d: 0.08, v: 0.07, t: 0.05 }); },
     water() {
       noise({ f: 1500, f1: 1000, q: 0.8, d: 1.0, v: 0.28, a: 0.08 });

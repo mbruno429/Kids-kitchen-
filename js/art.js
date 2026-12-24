@@ -1685,5 +1685,116 @@
 
   const ICON = S(`<rect width="100" height="100" rx="22" fill="#ffc93c"/><circle cx="50" cy="52" r="42" fill="#fff6e4"/><g transform="translate(9 10) scale(.82)">${chef.replace(/<\/?svg[^>]*>/g, '')}</g>`);
 
+  /* ---------- the smaller kitchen steps: tools, washed / peeled / half-made food ---------- */
+  {
+    const wood = '#e0a868', woodD = '#b97d3f', steel = '#cfd6de', steelD = '#8792a0';
+    const handle = (x0, y0, x1, y1, w) => `<path d="M${x0} ${y0} L${x1} ${y1}" stroke="${woodD}" stroke-width="${w || 12}" stroke-linecap="round"/><path d="M${x0} ${y0} L${x1} ${y1}" stroke="${wood}" stroke-width="${(w || 12) - 5}" stroke-linecap="round"/>`;
+    const shine = (d, w) => `<path d="${d}" stroke="#fff" stroke-width="${w || 4}" stroke-linecap="round" fill="none" opacity=".55"/>`;
+    const dish = (c, extra) => S(`<circle cx="50" cy="53" r="46" fill="#000" opacity=".1"/><circle cx="50" cy="50" r="46" fill="#fff" stroke="#d9d2c5" stroke-width="3"/><circle cx="50" cy="50" r="36" fill="${c}" stroke="${sh(c, -0.18)}" stroke-width="2.5"/>${extra || ''}`);
+    const towelArt = (stripe) => `<path d="M12 22 Q50 6 88 22 Q98 52 90 84 Q50 98 10 84 Q2 52 12 22Z" fill="#fff" stroke="#d5dde6" stroke-width="2.5" stroke-linejoin="round"/>
+      <g fill="none" stroke="${stripe}" stroke-width="5" stroke-linecap="round"><path d="M12 36 Q50 22 88 36"/><path d="M10 72 Q50 86 90 72"/><path d="M28 19 Q20 52 27 86"/><path d="M72 19 Q80 52 73 86"/></g>`;
+    const oval = (c, extra) => S(`<path d="M50 10 C76 8 90 28 89 52 C90 78 72 92 50 90 C26 92 10 76 11 50 C10 26 26 10 50 10Z" fill="${c}" stroke="${sh(c, -0.2)}" stroke-width="3"/>${shine('M26 38 Q34 22 52 21', 5)}${extra || ''}`);
+    const pineHalf = (inside) => S(`<path d="M50 30 Q30 4 22 6 Q34 14 36 26 Q26 14 16 18 Q32 24 40 34 H60 Q68 24 84 18 Q74 14 64 26 Q66 14 78 6 Q70 4 50 30Z" fill="#4caf50" stroke="#2f7d34" stroke-width="2.5" stroke-linejoin="round"/>
+      <ellipse cx="50" cy="63" rx="33" ry="33" fill="#c98a2e" stroke="#94611a" stroke-width="3"/><ellipse cx="50" cy="63" rx="25" ry="26" fill="${inside}" stroke="${sh(inside, -0.15)}" stroke-width="2.5"/>`);
+    const avo = (mid) => S(`<path d="M50 6 C66 6 70 28 78 44 C92 72 74 95 50 95 C26 95 8 72 22 44 C30 28 34 6 50 6Z" fill="#4d7a33" stroke="#35591f" stroke-width="3"/>
+      <path d="M50 14 C62 14 64 32 71 47 C82 70 70 87 50 87 C30 87 18 70 29 47 C36 32 38 14 50 14Z" fill="#dcec9c"/>${mid}`);
+    const bun = (c) => S(`<circle cx="50" cy="50" r="45" fill="#d98f3e" stroke="#a8641f" stroke-width="3"/><circle cx="50" cy="50" r="38" fill="${c}"/>${spread(9, 31, 28, dot([sh(c, -0.12)], 2.6))}`);
+    const drops = (c) => spread(12, 77, 38, (x, y) => `<path d="M${x.toFixed(1)} ${(y - 6).toFixed(1)} q5 7 0 10 q-5 -3 0 -10Z" fill="${c}" stroke="#4fa3dd" stroke-width="1"/>`);
+
+    Object.assign(V, {
+      /* tools */
+      peeler: { n: 'peeler', h: S(`${handle(52, 54, 82, 86, 15)}<path d="M20 34 Q18 14 38 18 L58 38 Q62 58 42 56Z" fill="none" stroke="${steelD}" stroke-width="8" stroke-linejoin="round"/><path d="M26 46 L48 24" stroke="${steel}" stroke-width="9" stroke-linecap="round"/><path d="M29 43 L45 27" stroke="#5d6875" stroke-width="2.5" stroke-linecap="round"/>`) },
+      grater: { n: 'grater', h: S(`<path d="M34 16 Q34 5 50 5 Q66 5 66 16" fill="none" stroke="#e0527f" stroke-width="8" stroke-linecap="round"/><path d="M30 17 H70 L82 92 H18Z" fill="${steel}" stroke="${steelD}" stroke-width="3.5" stroke-linejoin="round"/>
+        <g fill="#6b7685">${[30, 43, 56, 69, 82].map((y, j) => Array.from({ length: 3 + (j > 1 ? 1 : 0) }, (_, i) => { const n = 3 + (j > 1 ? 1 : 0); return `<path d="M${50 + (i - (n - 1) / 2) * 13 - 4} ${y} a4 4 0 0 1 8 0Z"/>`; }).join('')).join('')}</g>`) },
+      faucet: { n: 'water', h: S(`<rect x="8" y="26" width="16" height="26" rx="5" fill="${steel}" stroke="${steelD}" stroke-width="3"/><path d="M22 32 H58 Q78 32 78 54 H60 Q60 47 54 47 H22Z" fill="${steel}" stroke="${steelD}" stroke-width="3" stroke-linejoin="round"/><path d="M42 32 V18" stroke="${steelD}" stroke-width="7"/><path d="M28 15 H56" stroke="#5cb8ff" stroke-width="11" stroke-linecap="round"/><path d="M69 62 q9 13 0 19 q-9 -6 0 -19Z M58 80 q6 9 0 13 q-6 -4 0 -13Z M81 80 q6 9 0 13 q-6 -4 0 -13Z" fill="#5cb8ff" stroke="#3b8fd0" stroke-width="1.5"/>`) },
+      towel: { n: 'towel', h: S(towelArt('#ff8fb3')) },
+      towelTop: { h: S(towelArt('#ff8fb3')) },
+      clock: { n: 'timer', h: S(`<circle cx="50" cy="54" r="38" fill="#fff" stroke="#ff5a4e" stroke-width="8"/><path d="M42 8 H58" stroke="#ff5a4e" stroke-width="9" stroke-linecap="round"/><g stroke="#4a3526" stroke-width="4" stroke-linecap="round"><path d="M50 26 V30"/><path d="M50 78 V82"/><path d="M22 54 H26"/><path d="M74 54 H78"/></g><g class="hands-of-clock"><path d="M50 54 V34" stroke="#4a3526" stroke-width="6" stroke-linecap="round"/></g><circle cx="50" cy="54" r="5" fill="#ff5a4e"/>`) },
+      fan: { n: 'fan', h: S(`<path d="M50 88 L8 40 Q26 10 50 10 Q74 10 92 40Z" fill="#5cb8ff" stroke="#3b8fd0" stroke-width="3" stroke-linejoin="round"/><g stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".85"><path d="M50 84 L22 30"/><path d="M50 84 L40 17"/><path d="M50 84 L60 17"/><path d="M50 84 L78 30"/></g><path d="M50 78 V94" stroke="${woodD}" stroke-width="10" stroke-linecap="round"/>`) },
+      potTile: { n: 'pot', h: S(`<rect x="2" y="44" width="16" height="12" rx="5" fill="#4b5563"/><rect x="82" y="44" width="16" height="12" rx="5" fill="#4b5563"/><path d="M14 36 H86 V74 Q86 88 72 88 H28 Q14 88 14 74Z" fill="#c3ccd6" stroke="${steelD}" stroke-width="3.5"/><ellipse cx="50" cy="36" rx="36" ry="11" fill="#8fd0f7" stroke="${steelD}" stroke-width="3.5"/>${shine('M24 54 V72', 5)}<path d="M36 20 q-6 -7 0 -14 M52 20 q-6 -7 0 -14 M68 20 q-6 -7 0 -14" fill="none" stroke="#b9c3cf" stroke-width="4" stroke-linecap="round"/>`) },
+      masher: { n: 'masher', h: S(`${handle(62, 40, 86, 12, 13)}<path d="M62 40 L44 58" stroke="${steelD}" stroke-width="7" stroke-linecap="round"/><path d="M14 56 Q24 46 28 58 T42 66 T48 80 Q42 92 32 84 T22 72 T14 56Z" fill="none" stroke="${steelD}" stroke-width="7" stroke-linejoin="round"/>`) },
+      pestle: { n: 'masher', h: S(`${handle(46, 50, 82, 12, 16)}<path d="M8 46 H78 Q76 90 43 90 Q10 90 8 46Z" fill="#9aa3ad" stroke="#69737e" stroke-width="3.5" stroke-linejoin="round"/>${shine('M20 58 Q24 74 36 80', 5)}`) },
+      fork: { n: 'fork', h: S(`<path d="M50 54 L84 88" stroke="${steelD}" stroke-width="11" stroke-linecap="round"/><path d="M50 54 L84 88" stroke="${steel}" stroke-width="5" stroke-linecap="round"/><g stroke="${steelD}" stroke-width="6" stroke-linecap="round" fill="none"><path d="M12 32 L32 52 Q44 62 52 54 Q62 44 52 32 L32 12"/><path d="M20 20 L46 46"/></g>`) },
+      brush: { n: 'brush', h: S(`${handle(52, 52, 86, 86, 13)}<path d="M38 52 L52 38 L60 46 L46 60Z" fill="${steel}" stroke="${steelD}" stroke-width="3"/><path d="M38 52 L52 38 Q34 10 12 12 Q10 34 38 52Z" fill="#ffd98a" stroke="#d9a441" stroke-width="3" stroke-linejoin="round"/>`) },
+      whisk: { n: 'whisk', h: S(`${handle(58, 58, 86, 86, 13)}<g fill="none" stroke="${steelD}" stroke-width="4"><path d="M56 56 C20 50 2 20 14 14 C20 2 50 20 56 56Z"/><path d="M56 56 C34 48 10 24 14 14 C24 10 48 34 56 56Z"/><path d="M56 56 L14 14"/></g>`) },
+      blender: { n: 'blender', h: S(`<path d="M50 50 L76 14" stroke="#e0527f" stroke-width="26" stroke-linecap="round"/><path d="M58 32 L70 15" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".5"/><path d="M30 76 L48 52" stroke="${steelD}" stroke-width="12" stroke-linecap="round"/><path d="M12 72 Q16 56 32 60 Q46 68 40 88 Q24 92 12 72Z" fill="${steel}" stroke="${steelD}" stroke-width="3.5" stroke-linejoin="round"/>`) },
+      sieve: { n: 'strainer', h: S(`${handle(64, 64, 88, 88, 11)}<circle cx="40" cy="40" r="32" fill="#eef3f7" stroke="${steelD}" stroke-width="6"/><g stroke="#aab4c0" stroke-width="2">${[-20, -10, 0, 10, 20].map(d => { const h = Math.sqrt(28 * 28 - d * d); return `<path d="M${40 + d} ${40 - h} V${40 + h}"/><path d="M${40 - h} ${40 + d} H${40 + h}"/>`; }).join('')}</g>`) },
+      cutter: { n: 'cutter', h: S(`<circle cx="50" cy="50" r="38" fill="none" stroke="#c4473c" stroke-width="13"/><circle cx="50" cy="50" r="38" fill="none" stroke="#ff7a6e" stroke-width="8"/><circle cx="50" cy="50" r="13" fill="none" stroke="#c4473c" stroke-width="9"/><circle cx="50" cy="50" r="13" fill="none" stroke="#ff7a6e" stroke-width="5"/><path d="M14 50 H37 M63 50 H86" stroke="#ff7a6e" stroke-width="6"/>`) },
+      pencil: { n: 'pencil', h: S(`<path d="M10 90 L18 64 L70 12 Q78 6 86 14 Q94 22 88 30 L36 82Z" fill="#ffc93c" stroke="#d99a12" stroke-width="3" stroke-linejoin="round"/><path d="M10 90 L18 64 L36 82Z" fill="#ffe9c4" stroke="#d99a12" stroke-width="2.5" stroke-linejoin="round"/><path d="M10 90 L13 80 L20 87Z" fill="#4a3526"/><path d="M70 12 Q78 6 86 14 Q94 22 88 30 L80 38 L62 20Z" fill="#ff8fb3" stroke="#d95f8b" stroke-width="3"/>`) },
+      potLid: { h: S(`<circle cx="50" cy="50" r="47" fill="#dfe7ee" stroke="${steelD}" stroke-width="2.5"/><circle cx="50" cy="50" r="38" fill="#cfe6f5" opacity=".9"/><circle cx="50" cy="50" r="9" fill="#4b5563" stroke="#2d333c" stroke-width="2.5"/>${shine('M20 38 Q28 20 48 17', 4)}`) },
+      ironLid: { h: S(`<rect x="3" y="3" width="94" height="94" rx="17" fill="#4d5563" stroke="#23262d" stroke-width="2.5"/><rect x="13" y="13" width="74" height="74" rx="10" fill="#5f6878"/><rect x="33" y="84" width="34" height="9" rx="4.5" fill="#23262d"/>${shine('M20 34 Q22 20 36 19', 4)}`) },
+
+      /* little bowls to dip food in */
+      dipFlour: { s: 'poof', n: 'flour', h: dish('#fbf6ea', shine('M32 42 Q38 30 52 30', 5)) },
+      dipStarch: { s: 'poof', n: 'cornstarch', h: dish('#ffffff') },
+      dipEgg: { s: 'splat', n: 'egg', h: dish('#ffd84a', shine('M30 44 Q36 30 52 29', 5)) },
+      dipCrumb: { s: 'poof', n: 'crumbs', h: dish('#e8b770', spread(26, 61, 30, dot(['#b97d3f', '#f6d9a4'], 2.6))) },
+      dipBatter: { s: 'splat', n: 'batter', h: dish('#f6dc9a', shine('M30 44 Q36 30 52 29', 5)) },
+
+      /* peeled food (skin: the colour of the strips that come off) */
+      carrotPeeled: { n: 'carrot', h: S(`<path d="M78 12 Q94 14 90 32 Q70 66 14 90 Q8 92 10 86 Q34 30 66 12 Q72 9 78 12Z" fill="#ffa14a" stroke="#e07a1c" stroke-width="3" stroke-linejoin="round"/><g stroke="#e8862c" stroke-width="3" stroke-linecap="round"><path d="M60 28 L70 38"/><path d="M42 48 L50 56"/><path d="M28 68 L34 73"/></g>${shine('M34 54 Q48 32 68 21', 4)}`) },
+      potatoPeeled: { s: 'thud', n: 'potato', h: oval('#fbe7a4') },
+      applePeeled: { s: 'thud', n: 'apple', h: S(`<path d="M50 28 C62 14 90 20 88 50 C86 80 66 94 50 86 C34 94 14 80 12 50 C10 20 38 14 50 28Z" fill="#fff3cd" stroke="#e2cd8c" stroke-width="3"/><path d="M50 28 Q50 14 58 8" stroke="#8a5a2c" stroke-width="5" stroke-linecap="round" fill="none"/>${shine('M24 46 Q26 32 38 30', 5)}`) },
+      bananaPeeled: { n: 'banana', h: S(`<path d="M16 26 Q12 18 20 16 Q28 16 30 26 Q42 62 84 66 Q94 68 90 76 Q82 88 58 84 Q22 74 16 26Z" fill="#fff3c4" stroke="#e4cf86" stroke-width="3" stroke-linejoin="round"/>${shine('M26 40 Q36 66 62 74', 4)}`) },
+      mangoPeeled: { s: 'thud', n: 'mango', h: oval('#ffb829') },
+      cornHusk: { s: 'thud', n: 'corn', skin: '#8cc152', h: S(`<path d="M50 4 C70 18 80 52 62 90 H38 C20 52 30 18 50 4Z" fill="#8cc152" stroke="#5e8f2e" stroke-width="3" stroke-linejoin="round"/><path d="M50 10 V88 M40 26 Q34 58 44 88 M60 26 Q66 58 56 88" fill="none" stroke="#6aa336" stroke-width="3" stroke-linecap="round"/><path d="M50 8 Q42 -2 34 4 M50 8 Q50 -4 54 -2 M50 8 Q60 -2 66 4" fill="none" stroke="#e0b050" stroke-width="3" stroke-linecap="round"/><path d="M44 88 L42 98 H58 L56 88Z" fill="#a9cf74" stroke="#5e8f2e" stroke-width="2.5"/>`) },
+      shrimpPeeled: { n: 'shrimp', h: S(`<path d="M80 30 Q56 4 30 22 Q8 42 24 70 Q36 86 56 84" fill="none" stroke="#e98a78" stroke-width="25" stroke-linecap="round"/><path d="M80 30 Q56 4 30 22 Q8 42 24 70 Q36 86 56 84" fill="none" stroke="#ffc9b8" stroke-width="19" stroke-linecap="round"/><g stroke="#f09c88" stroke-width="3.5" stroke-linecap="round"><path d="M58 9 L56 26"/><path d="M34 17 L42 31"/><path d="M15 40 L31 43"/><path d="M20 66 L34 59"/></g><path d="M58 78 L84 68 L80 84 L88 96 L58 92Z" fill="#ff7a59" stroke="#d6513a" stroke-width="3" stroke-linejoin="round"/>`) },
+      eggPeeled: { s: 'plop', n: 'egg', h: S(`<path d="M50 8 C72 8 86 40 86 60 C86 82 70 94 50 94 C30 94 14 82 14 60 C14 40 28 8 50 8Z" fill="#fffefa" stroke="#e2ddd0" stroke-width="3"/><path d="M28 48 Q32 28 46 20" stroke="#e9f3fa" stroke-width="7" stroke-linecap="round" fill="none"/>`) },
+      garlicBits: { n: 'garlic', h: S(spread(18, 91, 32, dice(['#fff6dc', '#f3e6bd'], 9))) },
+      chickenPieces: { s: 'thud', n: 'chicken', ...(() => { const f = (c) => S([[30, 30, 0], [68, 28, 40], [50, 52, 80], [26, 70, 20], [72, 70, -30]].map(([x, y, r]) => `<g ${at(x, y, r)}><path d="M-17 -8 Q-4 -18 13 -12 Q22 0 12 13 Q-6 19 -17 9 Q-21 0 -17 -8Z" fill="${c}" stroke="${sh(c, -0.18)}" stroke-width="2.5"/><path d="M-9 -4 Q0 -10 7 -7" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".5"/></g>`).join('')); return { h: f('#f3dcae'), r: f('#f7b9b0') }; })() },
+
+      /* half-made food */
+      yeast: { s: 'shake', n: 'yeast', h: sack('#e8a87c', '🫧'), d: { as: 'specksBrown', at: 'center', w: 60 } },
+      cornstarch: { s: 'poof', n: 'cornstarch', h: sack('#ffe07a', '🌽'), d: { as: 'milkPuddle' } },
+      whippedEggs: { s: 'splat', n: 'egg whites', h: blob('#fffefb', swirl('#dfe6ee')), d: { w: 44 } },
+      doughSheet: { h: S('<rect x="5" y="8" width="90" height="84" rx="16" fill="#f3e3bd" stroke="#dcc48e" stroke-width="2.5"/><path d="M16 30 Q18 18 34 17" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".7"/>') },
+      sushiRoll: { h: L('<rect x="4" y="8" width="192" height="50" rx="20" fill="#1f3b2d" stroke="#12261c" stroke-width="3"/><ellipse cx="180" cy="33" rx="15" ry="24" fill="#fff" stroke="#12261c" stroke-width="3"/><circle cx="180" cy="28" r="6" fill="#ff8a65"/><circle cx="180" cy="39" r="6" fill="#8cc152"/><path d="M22 20 H140" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".25"/>', 66) },
+      avocadoHalf: { h: avo('<circle cx="50" cy="62" r="16" fill="#8a5a34" stroke="#643d1f" stroke-width="3"/><path d="M42 58 Q45 51 52 51" stroke="#fff" stroke-width="3.5" stroke-linecap="round" fill="none" opacity=".5"/>') },
+      avocadoPitless: { n: 'avocado', h: avo('<circle cx="50" cy="62" r="16" fill="#c3d97c" stroke="#a9c25e" stroke-width="3"/>') },
+      pineappleHalf: { h: pineHalf('#ffd84a') },
+      pineappleShell: { h: pineHalf('#a8701f') },
+      iceCubes: { s: 'pop', n: 'ice', h: S([[30, 32, -12], [68, 30, 14], [48, 66, 5]].map(([x, y, r]) => `<g ${at(x, y, r)}><rect x="-17" y="-17" width="34" height="34" rx="8" fill="#d8f0ff" stroke="#8fc5e8" stroke-width="3"/><path d="M-9 -2 V-9 H-2" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/></g>`).join('')) },
+      crushedIce: { h: S(spread(30, 53, 38, dice(['#e6f6ff', '#cfeaff', '#ffffff'], 12))) },
+      beanPaste: { s: 'splat', n: 'sweet beans', h: S('<circle cx="50" cy="50" r="40" fill="#7a2f3a" stroke="#541c26" stroke-width="3.5"/><path d="M28 42 Q34 26 50 25" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".35"/>') },
+      wetEdge: { h: S('<circle cx="50" cy="50" r="42" fill="none" stroke="#7cc7ff" stroke-width="6" stroke-dasharray="10 9" stroke-linecap="round" opacity=".9"/>') },
+      wetEdgeSq: { h: S('<rect x="9" y="9" width="82" height="82" rx="8" fill="none" stroke="#7cc7ff" stroke-width="6" stroke-dasharray="10 9" stroke-linecap="round" opacity=".9"/>') },
+      waterDrops: { h: S(''), r: S(drops('#a9dcfb')) },
+      eggGlaze: { h: S(''), r: S(`<g fill="none" stroke="#ffd34d" stroke-width="6" stroke-linecap="round" opacity=".5"><path d="M22 34 Q42 22 62 32"/><path d="M34 54 Q56 42 80 54"/><path d="M24 74 Q46 62 66 74"/></g>`) },
+      pokeHoles: { h: S(''), r: S(`<g fill="#3d2410">${[[-9, -6], [0, -9], [9, -6], [-6, 4], [4, 4]].map(p => `<circle cx="${50 + p[0]}" cy="${50 + p[1]}" r="2.6"/>`).join('')}</g>`) },
+      bunToast: { s: 'thud', n: 'bun', h: bun('#e9b566'), r: bun('#fff0cc') },
+      sauceMix: { h: blob('#f2a65a', swirl('#d9843a')) },
+      padThaiMix: { h: blob('#b5652a', swirl('#8f4a18')) },
+      ssMix: { h: blob('#f0533a', swirl('#c93a24')) },
+      curryMash: { h: blob('#7fb64a', swirl('#5e8f2e') + spread(14, 19, 32, dot(['#4d7a33', '#c9e29a'], 3))) },
+      peanutMix: { h: blob('#c98f52', swirl('#a06c34')) },
+      spicyButter: { s: 'splat', n: 'butter and spices', h: bowlOf('#f0a030'), d: { as: 'spicyButterSwirl', at: 'center', w: 74 } },
+      spicyButterSwirl: { h: S(`<path d="M50 50 Q64 42 62 58 Q56 74 38 66 Q22 52 34 34 Q52 16 72 32 Q90 52 74 76" fill="none" stroke="#f0a030" stroke-width="7" stroke-linecap="round" opacity=".85"/>${spread(14, 47, 34, dot(['#c2410c', '#8a4510'], 2.6))}`) },
+      creamBag: { s: 'squirt', n: 'cream', h: pipingBag('#fff6e0') },
+      eclairCream: { h: L('<path d="M8 28 Q20 16 32 28 T56 28 T80 28 T104 28 T128 28 T152 28 T176 28 T192 28" fill="none" stroke="#fff6e0" stroke-width="20" stroke-linecap="round"/>', 52) },
+      paperBlank: { h: S('<g transform="rotate(-14 50 50)"><rect x="6" y="36" width="88" height="28" rx="3" fill="#fff" stroke="#cfc8b8" stroke-width="2.5"/></g>') },
+      paperCup: { s: 'pop', n: 'paper cups', h: S('<circle cx="50" cy="50" r="44" fill="#ff8fb3" stroke="#e0527f" stroke-width="4" stroke-dasharray="8 6"/><circle cx="50" cy="50" r="33" fill="#ffc2d6"/>') },
+      kcBaby: { s: 'pop', n: 'baby', h: E('👶') },
+    });
+    ['carrot:#ff8c2e', 'potato:#b98146', 'apple:#e8433a', 'banana:#ffd93b', 'mango:#e9702c', 'shrimp:#ff7a59', 'egg:#f3e2cd', 'avocado:#4d7a33'].forEach(x => { const [k, c] = x.split(':'); V[k].skin = c; });
+    Object.assign(V.cheeseShreds, { n: 'cheese' });
+    Object.assign(V.enchilada, { n: 'enchilada' });
+    ['jalapenoSlices:jalapeño', 'steakStrips:steak', 'sausageCoins:sausage', 'onigiri:rice', 'friedRice:rice', 'mangoCubes:mango', 'peanutBits:peanuts', 'whip:whipped cream', 'riceMound:rice', 'ramenNoodles:noodles', 'donut:donut', 'beignet:beignet'].forEach(x => { const [k, n] = x.split(':'); if (!V[k].n) V[k].n = n; });
+
+    // a colander in the sink: washing food and pouring off the hot water
+    VESSEL.colander = {
+      art: A(`<rect x="4" y="14" width="292" height="280" rx="44" fill="#dfe7ee" stroke="#a9b6c3" stroke-width="4"/><rect x="18" y="28" width="264" height="252" rx="36" fill="#f6fbfe" stroke="#c3ced9" stroke-width="3"/>
+        <rect x="2" y="136" width="40" height="34" rx="14" fill="#d6483d"/><rect x="258" y="136" width="40" height="34" rx="14" fill="#d6483d"/>
+        <circle cx="150" cy="153" r="122" fill="#ff7a6e" stroke="#d6483d" stroke-width="4"/><circle cx="150" cy="153" r="104" fill="#ffd9d2" stroke="#e8877a" stroke-width="3"/>
+        <g fill="#e8a196">${[[22, 6], [46, 11], [70, 16], [92, 22]].map(([r, n]) => Array.from({ length: n }, (_, i) => `<circle cx="${(150 + Math.cos(i * 6.2832 / n) * r).toFixed(1)}" cy="${(153 + Math.sin(i * 6.2832 / n) * r).toFixed(1)}" r="4.4"/>`).join('')).join('')}</g>`),
+      box: [17, 18, 66], round: true,
+    };
+    // the cupcake tin before the paper cups go in
+    VESSEL.tinBare = {
+      art: A(`<rect x="8" y="52" width="284" height="214" rx="26" fill="#000" opacity=".12"/><rect x="8" y="42" width="284" height="214" rx="26" fill="#aab3bd" stroke="#7d8793" stroke-width="4"/>
+        ${[102, 196].map(y => [62, 150, 238].map(x => `<circle cx="${x}" cy="${y}" r="40" fill="#8792a0"/><circle cx="${x}" cy="${y}" r="33" fill="#77828f"/>`).join('')).join('')}`),
+      box: [0, 0, 100], round: false, slots: VESSEL.tin.slots,
+    };
+  }
+
   window.ART = { V, VESSEL, OVEN, FREEZER, chef, E, S, ICON };
 })();

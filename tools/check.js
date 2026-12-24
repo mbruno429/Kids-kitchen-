@@ -12,6 +12,8 @@ let bad = 0;
 const fail = (...a) => { console.error(...a); bad++; };
 
 // recipes
+const TYPES = ['add', 'rub', 'chop', 'cook', 'bake', 'eat', 'rinse', 'peel', 'grate', 'drain', 'coat', 'rise', 'soak', 'rest', 'cool', 'cut'];
+const CUTS = ['half', 'triangles', 'wedges', 'squares', 'nine', 'slices'];
 const need = (id, where) => { if (!V[id]) fail('Missing picture', id, 'in', where); };
 for (const r of window.RECIPES) {
   if (!window.STORE.CATS.some(c => c[0] === r.cat)) fail('Unknown cookbook section', r.cat, 'in', r.id);
@@ -20,13 +22,43 @@ for (const r of window.RECIPES) {
     if (s.on && !VESSEL[s.on]) fail('Missing vessel', s.on, 'in', r.id);
     const items = (s.items || []).map(it => (typeof it === 'string' ? { v: it } : it));
     for (const it of items) { need(it.v, r.id); if (it.as) need(it.as, r.id); if (it.out) need(it.out, r.id); }
-    for (const o of s.out || []) need(o.v, r.id);
+    for (const o of [...(s.out || []), ...(s.put || []), ...(s.over || [])]) need(o.v, r.id);
+    for (const d of s.dips || []) need(d, r.id);
+    if (s.tool) need(s.tool, r.id);
+    if (s.t === 'coat') need(s.v, r.id);
+    if (!TYPES.includes(s.t)) fail('Unknown step', s.t, 'in', r.id);
+    if (s.t === 'cut' && !CUTS.includes(s.cut)) fail('Unknown cut', s.cut, 'in', r.id);
+    if (s.t === 'add' && items.length > 6) fail('More than 6 ingredients in one step of', r.id, '(they do not fit on the tray)');
+    if (s.t !== 'eat' && !s.say) fail('A step without a line for the chef in', r.id);
     for (const k in s.turn || {}) need(s.turn[k], r.id);
     const choices = items.filter(it => it.opt).length;
     if (s.pick && s.pick >= choices) fail('Step in', r.id, 'asks to pick', s.pick, 'but offers only', choices, 'choices');
     if (!s.pick && choices) fail('Step in', r.id, 'has choices but no pick: N');
   }
 }
+
+const suspects = [];
+// every step must have the food it needs, with the extra (big) steps and without them
+for (const r of window.RECIPES) for (const extra of [true, false]) {
+  const steps = r.steps.filter(s => extra || !s.big), mode = extra ? '' : '(extra steps off)';
+  let food = false, prep = false; // prep: washed / chopped / dipped food that goes back to the tray
+  steps.forEach((s, i) => {
+    const starts = s.put || ['chop', 'peel', 'rinse', 'grate', 'coat'].includes(s.t) || (s.t === 'add' && !s.keep);
+    if (!starts && (!food || prep)) fail('Step', i + 1, `"${s.say || s.t}"`, 'of', r.id, 'has no food to work with', mode);
+    // a step with its own food (put) throws away what was there: the finished dish must not get lost
+    if (s.put && i && ['cook', 'bake', 'rub'].includes(steps[i - 1].t) && steps[i - 1].on !== 'bowl') {
+      const next = steps.slice(i + 1).find(x => !['drain', 'cut', 'cool', 'rise', 'soak', 'rest', 'rub', 'bake'].includes(x.t));
+      if (next.t === 'eat' || next.keep) suspects.push(`${r.id}: "${s.say}"`);
+    }
+    if (s.t === 'rub' && !s.keep && !s.out) fail('Step', i + 1, 'of', r.id, 'makes the food disappear');
+    food = true;
+    prep = ['chop', 'peel', 'rinse', 'grate', 'coat'].includes(s.t);
+  });
+  if (steps[steps.length - 1].t !== 'eat') fail(r.id, 'does not end with eating', mode);
+  if (steps.length > 11) fail(r.id, 'has too many steps', mode);
+}
+
+for (const x of new Set(suspects)) fail('This step throws away the food cooked before it:', x);
 
 // voice
 const lines = window.LINES.all(window.RECIPES, V, window.STORE.FRIENDS, window.STORE.CATS);

@@ -76,15 +76,21 @@ Everything is one tap — no dragging, no swiping.
   choices.
 - **Stir / roll:** tap, tap, tap the spoon or rolling pin (or the bowl).
 - **Chop:** tap, tap, tap the knife (or the food).
+- **Wash, peel, grate:** rinse the veggies, rice and berries under the tap, peel carrots, bananas and
+  shrimp, and grate the cheese.
+- **Dip and drain:** dip chicken or shrimp in flour, egg and crumbs, and pour the pasta into the strainer.
+- **Wait:** cover the dough with a towel and it grows, let batter rest, beans soak and chicken marinate,
+  and fan hot cookies until they are cool.
+- **Cut:** cut the finished pizza, pie, sandwich, brownies or sushi roll into pieces.
 - **Cook:** tap the 🔥 to turn on the stove, tap the spatula to flip, and tap the crossed-out 🔥 to
   turn the heat off when the food is ready. Left on too long, it gets a little crispy (or the pot
   bubbles over) — and the game carries on.
 - **Bake:** tap the tray and it slides into the oven; tap the oven to take it out when it dings.
 - **Steam / freeze:** dumplings, bao buns and mochi cook in a bamboo steamer, and ice pops and coconut
-  ice cream go into the freezer the same way a tray goes into the oven (nothing can burn in there).
+  ice cream go into the freezer (and croissant dough into the fridge) the same way a tray goes into the oven (nothing can burn in there).
 - **Feed your friend:** tap the finished dish and the friend gobbles it up.
 
-The chef also reminds children that a grown-up helps with the stove, the oven and knives.
+The chef also reminds children that a grown-up helps with the stove, the oven, hot water and sharp tools.
 
 ## Friends, stickers and badges
 
@@ -101,6 +107,7 @@ The chef also reminds children that a grown-up helps with the stove, the oven an
 - turn the chef's voice, the sound effects and the music on or off separately, and test each one;
 - turn off hand washing, the "ask a grown-up" reminders, or food getting crispy (the heat then turns
   off by itself — good for the youngest cooks);
+- turn off "Extra kitchen steps" (washing, peeling, rising, cooling, cutting and more) for shorter recipes;
 - hide cookbook sections;
 - see whether the game is saved for playing without internet;
 - erase stars, stickers and friends.
@@ -109,7 +116,7 @@ Everything is kept on the device. There are no accounts, ads, purchases or track
 
 ## Playing without internet
 
-The first time the game is opened it saves itself and the chef's recordings (about 7 MB) on the device.
+The first time the game is opened it saves itself and the chef's recordings (about 9 MB) on the device.
 After that it works with no connection — in the car, on a plane — including from the Home Screen.
 When there is a connection, the newest version is loaded automatically. (`sw.js` does this;
 `tools/check.js` makes sure every file the page loads is on its list.)
@@ -158,7 +165,10 @@ python3 -m http.server 8000
 
 ## Adding a dish
 
-Recipes are data in `js/recipes.js` — a list of steps (`add`, `rub`, `chop`, `cook`, `bake`, `eat`).
+Recipes are data in `js/recipes.js` — a list of steps (`add`, `rub`, `chop`, `cook`, `bake`,
+`rinse`, `peel`, `grate`, `coat`, `rise`, `soak`, `rest`, `drain`, `cool`, `cut`, `eat`), explained at the top
+of that file. Mark a step `big: true` if it is an extra one that grown-ups can turn off; the recipe must also
+make sense without it (`put:` says which food is already there when a step starts).
 Pictures live in `js/art.js` (inline SVG and emoji, no image files). The game engine is `js/game.js`,
 sounds, music and the talking chef are `js/audio.js`, saved progress, friends and badges are
 `js/store.js`, and the sticker book and grown-ups' corner are `js/screens.js`. Give a recipe `sp:`
