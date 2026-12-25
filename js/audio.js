@@ -44,8 +44,37 @@ window.SFX = (function () {
   }
   function ac() {
     const c = make();
-    if (c && c.state !== 'running') { try { c.resume(); } catch (e) { /* needs a tap first */ } }
+    if (c && c.state !== 'running') wake(c);
     return c;
+  }
+  function wake(c) { try { const p = c.resume(); if (p && p.catch) p.catch(() => {}); } catch (e) { /* needs a tap first */ } }
+
+  /* ---------- getting the sound back ----------
+     Phones cut the sound off when the game goes to the background, the screen locks, a call comes in or Siri
+     talks. iPhones sometimes never give it back: the old audio engine stays silent for good, even when it says
+     it is running. So after any of that, the next tap throws the old engine away and starts a new one. */
+  let lost = false, checking = 0;
+  function rebuild() {
+    lost = false;
+    const old = ctx, kind = loopKind;
+    if (!old) return;
+    stopLoop(); stopVoice();
+    ctx = null; mNext = 0; duckUntil = 0;
+    try { const p = old.close(); if (p && p.catch) p.catch(() => {}); } catch (e) { /* already closed */ }
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* older iOS */ }
+    if (kind) loop(kind); // something is still cooking
+  }
+  // called on every tap
+  function unlock() {
+    if (lost) rebuild();
+    const c = ac();
+    if (!c || checking) return;
+    // did the engine really start? If it is not running, or its clock stands still, the next tap makes a new one
+    const t = c.currentTime;
+    checking = setTimeout(() => {
+      checking = 0;
+      if (c === ctx && !document.hidden && (c.state !== 'running' || c.currentTime === t)) lost = true;
+    }, 700);
   }
 
   /* ---------- building blocks ---------- */
@@ -175,10 +204,11 @@ window.SFX = (function () {
   };
 
   /* ---------- sounds that keep going while something cooks ---------- */
-  let loopStops = [];
+  let loopStops = [], loopKind = '';
   function loop(kind) {
     stopLoop();
     const c = ac(); if (!c) return;
+    loopKind = kind;
     const hold = (src, filterType, freq, vol, q) => {
       const f = c.createBiquadFilter(), g = c.createGain();
       f.type = filterType; f.frequency.value = freq; if (q) f.Q.value = q;
@@ -203,7 +233,7 @@ window.SFX = (function () {
       every(430, () => sounds[n++ % 2 ? 'tock' : 'tick']());
     }
   }
-  function stopLoop() { loopStops.forEach(f => f()); loopStops = []; }
+  function stopLoop() { loopStops.forEach(f => f()); loopStops = []; loopKind = ''; }
 
   /* ---------- background music: a gentle, slow tune that loops ---------- */
   const hz = (m) => 440 * Math.pow(2, (m - 69) / 12); // note number -> pitch
@@ -240,7 +270,7 @@ window.SFX = (function () {
   // going to another app or locking the phone: everything pauses, and carries on when the child comes back
   document.addEventListener('visibilitychange', () => {
     if (!ctx) return;
-    try { if (document.hidden) { ctx.suspend(); stopVoice(); } else ctx.resume(); } catch (e) { /* not allowed right now */ }
+    try { if (document.hidden) { lost = true; ctx.suspend(); stopVoice(); } else wake(ctx); } catch (e) { /* not allowed right now */ }
   });
 
   /* ---------- the chef's voice ---------- */
@@ -337,7 +367,7 @@ window.SFX = (function () {
       if (!on.voice) { sayId++; speaking = false; voiceDuck = false; stopVoice(); setMusic(); }
     },
     has: (name) => !!sounds[name],
-    unlock() { ac(); },
+    unlock,
     get muted() { return muted; },
     setMuted(m) {
       muted = m;
