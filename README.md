@@ -10,7 +10,7 @@ No reading needed: the chef says every instruction out loud and a pointing hand 
 if a child gets stuck. Nothing can really go wrong — the worst that happens is a burger that is
 "a little bit crispy".
 
-## The 97 dishes
+## The 113 dishes
 
 | Breakfast | Lunch | Dinner | Treats |
 | --- | --- | --- | --- |
@@ -58,6 +58,19 @@ Nine kitchens from around the world, eight dishes each:
 | Macarons | Dosa | Focaccia |
 | Éclairs | Gulab Jamun | Cannoli |
 
+Two more menus, eight dishes each. `tools/check.js` stops anything from slipping in that does not belong:
+
+| Vegetarian (no meat or fish) | Vegan (nothing from animals) |
+| --- | --- |
+| Veggie Burger | Hummus & Veggies |
+| Shakshuka | Falafel Pita |
+| Stuffed Peppers | Tofu Stir-Fry |
+| Broccoli Cheese Soup | Chickpea Curry |
+| Mushroom Risotto | Black Bean Tacos |
+| Greek Salad | Avocado Toast |
+| Cheesy Eggplant Bake | Smoothie Bowl |
+| Yogurt Parfait | No-Bake Oat Bites |
+
 A row of section buttons above the cookbook jumps straight to a section, and the chef says its name.
 
 The Cajun & Creole dishes come from the Breaux Bridge area of Louisiana (the "crawfish capital of the
@@ -97,8 +110,8 @@ The chef also reminds children that a grown-up helps with the stove, the oven, h
 - **Friends:** an animal friend comes to eat every dish. One of them is always waiting in the cookbook
   with an order ("Bunny wants Pizza!"); cooking it earns two hearts instead of one. Four friends are
   there from the start and sixteen more arrive as more different dishes are cooked.
-- **Sticker book** (📒): one sticker per dish, the friends and their hearts, and twenty-one badges
-  (first dish, 5, 10, 20, 40, 60 and 80 dishes, every dish, and one for finishing each cookbook section).
+- **Sticker book** (📒): one sticker per dish, the friends and their hearts, and twenty-four badges
+  (first dish, 5, 10, 20, 40, 60, 80 and 100 dishes, every dish, and one for finishing each cookbook section).
 
 ## For grown-ups
 
@@ -116,7 +129,7 @@ Everything is kept on the device. There are no accounts, ads, purchases or track
 
 ## Playing without internet
 
-The first time the game is opened it saves itself and the chef's recordings (about 9 MB) on the device.
+The first time the game is opened it saves itself and the chef's recordings (about 10 MB) on the device.
 After that it works with no connection — in the car, on a plane — including from the Home Screen.
 When there is a connection, the newest version is loaded automatically. (`sw.js` does this;
 `tools/check.js` makes sure every file the page loads is on its list.)
@@ -128,6 +141,7 @@ and home-indicator safe areas. For a full-screen, app-like game: open the site i
 Share → **Add to Home Screen**.
 
 Sound plays even when the phone's ring/silent switch is on silent; use the 🔊 button in the game to mute.
+If a call, Siri or another app cuts the sound off, the next tap in the game brings it back.
 
 Adding it to the Home Screen is also the safest way to keep progress: Safari can clear the saved data of
 web pages that have not been opened for a while, but it leaves Home Screen apps alone. The Home Screen

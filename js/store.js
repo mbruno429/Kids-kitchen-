@@ -8,7 +8,8 @@ window.STORE = (function () {
   // cookbook sections: [name, picture, short key]
   const CATS = [['Breakfast', '☀️', 'breakfast'], ['Lunch', '🥪', 'lunch'], ['Dinner', '🍽️', 'dinner'], ['Tex-Mex', '🌮', 'texmex'],
     ['Cajun & Creole', '🦞', 'cajun'], ['Filipino', '🥟', 'filipino'], ['Japanese', '🍣', 'japanese'], ['Thai', '🍛', 'thai'],
-    ['Chinese', '🥡', 'chinese'], ['French', '🥐', 'french'], ['Indian', '🫓', 'indian'], ['Italian', '🍝', 'italian'], ['Treats', '🧁', 'treats']];
+    ['Chinese', '🥡', 'chinese'], ['French', '🥐', 'french'], ['Indian', '🫓', 'indian'], ['Italian', '🍝', 'italian'],
+    ['Vegetarian', '🥕', 'vegetarian'], ['Vegan', '🌱', 'vegan'], ['Treats', '🧁', 'treats']];
 
   // the friends who come to eat. `at` = how many different dishes must be cooked before they visit
   const FRIENDS = [
@@ -28,7 +29,7 @@ window.STORE = (function () {
     { id: 'n1', icon: '🥄', name: 'First dish', need: 1 }, { id: 'n5', icon: '🥉', name: '5 dishes', need: 5 },
     { id: 'n10', icon: '🥈', name: '10 dishes', need: 10 }, { id: 'n20', icon: '🥇', name: '20 dishes', need: 20 },
     { id: 'n40', icon: '💎', name: '40 dishes', need: 40 }, { id: 'n60', icon: '🌟', name: '60 dishes', need: 60 },
-    { id: 'n80', icon: '👑', name: '80 dishes', need: 80 }, { id: 'all', icon: '🏆', name: 'Every dish', need: RECIPES.length || 97 },
+    { id: 'n80', icon: '👑', name: '80 dishes', need: 80 }, { id: 'n100', icon: '🚀', name: '100 dishes', need: 100 }, { id: 'all', icon: '🏆', name: 'Every dish', need: RECIPES.length || 113 },
   ].concat(CATS.map(c => ({ id: 'cat-' + c[2], icon: c[1], name: 'All of ' + c[0], cat: c[0] })));
 
   const blankOpts = () => ({ voice: true, sfx: true, music: true, wash: true, tips: true, crispy: true, extra: true, hide: {} });

@@ -37,6 +37,19 @@ for (const r of window.RECIPES) {
   }
 }
 
+// the vegetarian and vegan sections must stay what they say (checks the picture ids and the names the chef reads)
+const NOT_VEGETARIAN = /beef|steak|pork|bacon|ham\b|hamBits|sausage|andouille|meat|patty\b|nugget|chicken|shrimp|salmon|fish|teriyaki|parm/i; // parmesan is made with rennet
+const NOT_VEGAN = /(?<!v)egg|milk|butter|cheese|cream|yogurt|whip|mozz|ricotta|feta|flan|scoop|honey|chocolate|mayo/i;
+const PLANTS = /eggplant|coconut milk|peanut butter/gi;
+for (const r of window.RECIPES) if (r.cat === 'Vegetarian' || r.cat === 'Vegan') for (const s of r.steps) {
+  const ids = [...(s.items || []), ...(s.put || []), ...(s.out || []), ...(s.over || []), ...(s.dips || []), s.v]
+    .flatMap(it => (it && typeof it === 'object' ? [it.v, it.as, it.out] : [it])).filter(Boolean);
+  for (const id of ids) {
+    const words = `${id === 'vegPatty' ? '' : id} ${V[id] && V[id].n || ''}`.replace(PLANTS, '');
+    if (NOT_VEGETARIAN.test(words) || (r.cat === 'Vegan' && NOT_VEGAN.test(words))) fail(`"${id}" does not belong in the ${r.cat} dish`, r.id);
+  }
+}
+
 const suspects = [];
 // every step must have the food it needs, with the extra (big) steps and without them
 for (const r of window.RECIPES) for (const extra of [true, false]) {

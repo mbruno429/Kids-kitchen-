@@ -1796,5 +1796,129 @@
     };
   }
 
+  /* ---------- vegetarian and vegan dishes ---------- */
+  {
+    const can = (c, ch) => S(`<rect x="20" y="14" width="60" height="74" rx="8" fill="#cfd6de" stroke="#8792a0" stroke-width="3"/><rect x="20" y="28" width="60" height="46" fill="${c}" stroke="${sh(c, -0.25)}" stroke-width="3"/><ellipse cx="50" cy="15" rx="30" ry="7" fill="#e9eef3" stroke="#8792a0" stroke-width="3"/>${label(ch, 50, 51, 27)}`);
+    const pea = (r) => (x, y, rot) => `<g ${at(x, y, rot)}><circle r="${r}" fill="#eccb86" stroke="#c39a4c" stroke-width="1.4"/><path d="M${-r * 0.5} ${-r * 0.1} Q0 ${-r * 0.7} ${r * 0.5} ${-r * 0.1}" fill="none" stroke="#c39a4c" stroke-width="1.3" stroke-linecap="round"/></g>`;
+    const black = bean('#40304a');
+    const floret = (k) => (x, y, rot) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot % 60 - 30}) scale(${k})"><path d="M-4 2 L-3 13 H3 L4 2Z" fill="#a9d574" stroke="#6f9a3a" stroke-width="1.5"/><g fill="#3f9d3a" stroke="#2b7528" stroke-width="1.6"><circle cx="-7" cy="0" r="6"/><circle cx="7" cy="0" r="6"/><circle cx="0" cy="-5" r="7.5"/></g></g>`;
+    const fetaDice = dice(['#ffffff', '#f7f4ea'], 12);
+    const greekBits = spread(8, 397, 38, coin('#8fd06a', '#dff2c4', 11)) + spread(8, 399, 36, dice(['#f0493a', '#ff6b5b'], 15)) + spread(6, 401, 36, arcs('#b983c9', '#f6eafa')) + spread(5, 407, 34, arcs('#3f9d2a', '#8fd06a')) + spread(6, 403, 34, dot(['#2e2a2a'], 6));
+    const oat = (x, y, rot, i) => `<ellipse ${at(x, y, rot)} rx="4.6" ry="3" fill="${['#f0dcae', '#e2c78c', '#f7e8c4'][i % 3]}" stroke="#c4a05c" stroke-width=".9"/>`;
+    const raisin = (x, y, rot) => `<ellipse ${at(x, y, rot)} rx="4.6" ry="3.4" fill="#5a3246" stroke="#3b1d2d" stroke-width="1"/>`;
+    const sq = (c, extra) => S(`<rect x="3" y="3" width="94" height="92" rx="12" fill="${c}" stroke="${sh(c, -0.2)}" stroke-width="2.5"/>${extra}`);
+    const plateWrap = (extra) => S(`<circle cx="50" cy="50" r="47" fill="#fff" stroke="#d9d2c5" stroke-width="2.5"/><circle cx="50" cy="50" r="41" fill="none" stroke="#5cb8ff" stroke-width="2.5"/>${extra}`);
+    const bowlWrap = (extra) => S(`<circle cx="50" cy="50" r="47" fill="#ff7a59" stroke="#d6513a" stroke-width="3"/><circle cx="50" cy="50" r="38" fill="#ffd9cc"/>${extra}`);
+    const ball = (c, c2, seed) => S(`<circle cx="50" cy="50" r="41" fill="${c}" stroke="${sh(c, -0.25)}" stroke-width="4"/>${spread(16, seed, 31, dot([c2, sh(c, -0.18), sh(c, 0.25)], 3.4))}<path d="M24 40 Q30 24 46 20" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".4"/>`);
+
+    // beans and chickpeas
+    const chickpeaPile = S(spread(13, 301, 32, pea(7.5))), blackPile = S(spread(11, 303, 30, black));
+    const hummusTop = `<path d="M50 50 Q60 44 58 56 Q52 66 40 60 Q30 48 42 36 Q58 26 70 42 Q78 62 60 74" fill="none" stroke="#c9a662" stroke-width="4" stroke-linecap="round"/><path d="M50 50 Q60 44 58 56 Q52 66 40 60" fill="none" stroke="#e0a21f" stroke-width="4" stroke-linecap="round" opacity=".75"/>${spread(9, 305, 24, dot(['#d9502e'], 1.9))}`;
+    const hummusServe = S(`<circle cx="50" cy="50" r="46" fill="#5cb8ff" stroke="#3a8fd6" stroke-width="3"/><circle cx="50" cy="50" r="37" fill="#ecd3a0" stroke="#cfae6d" stroke-width="2.5"/>${hummusTop}`);
+    const carrotSticks = S(spread(7, 307, 26, stick('#ff9a3c', 34, 8))), cukes = S(spread(7, 133, 26, stick('#6cc04a', 34, 8)));
+    const falafel = ball('#9a6a2f', '#7aa04a', 309), falafelRaw = ball('#c9c07a', '#7aa04a', 309);
+    const pita = (c) => S(`<circle cx="50" cy="50" r="46" fill="${c}" stroke="${sh(c, -0.22)}" stroke-width="3"/>${spread(9, 311, 34, (x, y, rot) => `<ellipse ${at(x, y, rot)} rx="6" ry="4" fill="${sh(c, -0.18)}" opacity=".6"/>`)}<path d="M20 38 Q28 20 48 15" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".45"/>`);
+    const tahiniZig = S('<path d="M14 30 Q30 18 36 40 T56 44 T72 56 T88 70" fill="none" stroke="#c9b184" stroke-width="9" stroke-linecap="round"/><path d="M14 30 Q30 18 36 40 T56 44 T72 56 T88 70" fill="none" stroke="#fff6df" stroke-width="6" stroke-linecap="round"/>');
+
+    // curry, stir-fry, shakshuka, soup, risotto
+    const stirBits = spread(5, 313, 30, floret(1)) + spread(6, 315, 32, dice(['#eec57a', '#e3b05a'], 13)) + spread(5, 317, 30, sticks(['#f0493a', '#ffb02e'], 22, 6)) + spread(4, 319, 28, coin('#ff8c2e', '#ffb066', 6));
+    const curryBits = spread(13, 321, 36, pea(6)) + spread(5, 323, 32, leaf(['#3c9a3a', '#2f8a35'], 0.8)) + spread(4, 325, 28, dice(['#f0493a'], 8));
+    const egg = inner(eggIn('#ffffff', 1));
+    const shakBits = spread(7, 327, 38, sticks(['#ff8a5c', '#7cc46a'], 18, 5));
+    const soupBits = spread(6, 329, 34, floret(0.8)) + spread(5, 331, 32, dice(['#ff9a3c'], 7));
+    const risottoArt = blob('#f3e4bd', spread(28, 333, 35, grain('#fffaf0')) + put(S(spread(5, 335, 27, (x, y, rot) => `<path ${at(x, y, rot)} d="M-9 3 Q-9 -8 0 -8 Q9 -8 9 3 H3 V9 H-3 V3Z" fill="#d9b98f" stroke="#9c7748" stroke-width="1.8" stroke-linejoin="round"/>`)), 0, 0, 1));
+
+    // peppers seen from above: a cup with a wavy rim
+    const cup = 'M50 7 C62 1 76 8 79 20 C93 26 98 42 91 53 C95 69 85 82 71 83 C61 96 41 97 32 86 C17 86 6 73 10 58 C1 44 7 28 21 23 C25 9 39 2 50 7Z';
+    const cupArt = (mid) => S(`<path d="${cup}" fill="#ef4a3a" stroke="#b92a1d" stroke-width="3.5"/><path d="${cup}" transform="translate(11 11) scale(.78)" fill="#a52518"/>${mid}<path d="M17 34 Q21 26 30 25" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".6"/>`);
+    const stuffing = spread(18, 337, 27, grain('#fffdf6')) + spread(6, 339, 25, black) + spread(5, 341, 25, dice(['#ff6b5b', '#ffd84a'], 8));
+    const stuffDisc = S(`<circle cx="50" cy="50" r="44" fill="#e8c98a" stroke="#c39a4c" stroke-width="3"/>${spread(20, 337, 36, grain('#fffdf6')) + spread(7, 339, 33, black) + spread(6, 341, 33, dice(['#ff6b5b', '#ffd84a'], 10))}`);
+
+    // eggplant bake, veggie burger
+    const crisp = (c) => S(`<circle cx="50" cy="50" r="44" fill="${c}" stroke="#5b2f7a" stroke-width="5"/>${spread(20, 343, 35, dot([sh(c, -0.2), sh(c, 0.35)], 2.8))}`);
+    const vegPatty = (c) => S(`<circle cx="50" cy="50" r="44" fill="${c}" stroke="${sh(c, -0.3)}" stroke-width="3"/>${spread(7, 345, 32, black)}${spread(7, 347, 34, dice(['#ffd84a', '#7cc46a', '#ff9a3c'], 7))}`);
+    const vegPattySide = L(`<rect x="6" y="4" width="188" height="34" rx="16" fill="#8a6236" stroke="#5f4020" stroke-width="3"/>${[24, 56, 90, 124, 160].map((x, i) => `<ellipse cx="${x}" cy="${15 + (i % 2) * 10}" rx="7" ry="4.4" fill="#40304a"/><rect x="${x + 13}" y="${22 - (i % 2) * 10}" width="7" height="7" rx="2" fill="${['#ffd84a', '#7cc46a', '#ff9a3c'][i % 3]}"/>`).join('')}`, 42);
+    const avoSide = L(`${[6, 56, 106, 150].map(x => `<path d="M${x} 20 Q${x + 20} -4 ${x + 44} 18 Q${x + 22} 12 ${x} 20Z" fill="#cfe58a" stroke="#6f9a3a" stroke-width="3" stroke-linejoin="round"/>`).join('')}`, 26);
+    const bakeTop = sq('#ffd24d', `${[[28, 28], [70, 28], [28, 70], [70, 70]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="18" fill="#f2b632" opacity=".8"/>`).join('')}${spread(8, 349, 40, dot(['#e2553a', '#d98f1f'], 3.4))}${spread(4, 351, 26, leaf(['#3f9d2a'], 0.6))}`);
+
+    // breakfast things
+    const spreadPath = 'M26 32 C22 22 30 18 38 22 C44 15 58 15 64 22 C74 18 80 26 74 34 L74 76 Q72 84 62 80 Q50 86 38 81 Q26 84 26 74Z';
+    const avoSpread = S(`<path d="${spreadPath}" fill="#a9cf5a" stroke="#7da635" stroke-width="3" stroke-linejoin="round"/>${spread(9, 353, 22, dot(['#cfe58a', '#8bb53f'], 3))}`);
+    const smoothie = (extra) => S(`<circle cx="50" cy="50" r="50" fill="#b86fd0"/><path d="M24 36 Q36 18 58 22 M70 74 Q58 84 42 80" fill="none" stroke="#dba6ea" stroke-width="5" stroke-linecap="round"/>${extra || ''}`);
+    const granolaBits = spread(24, 355, 36, oat) + spread(5, 357, 30, raisin);
+    const granolaLayer = L(`<path d="M8 12 Q20 2 36 9 Q54 0 72 8 Q92 0 110 8 Q130 1 148 8 Q168 2 192 12 V34 Q192 40 186 40 H14 Q8 40 8 34Z" fill="#d9a855" stroke="#a97a30" stroke-width="3" stroke-linejoin="round"/>${Array.from({ length: 22 }, (_, i) => `<ellipse cx="${18 + i * 7.8}" cy="${16 + (i * 7) % 18}" rx="5.4" ry="3.4" fill="${['#f7e8c4', '#ecd29a', '#c08a3a'][i % 3]}" transform="rotate(${i * 37} ${18 + i * 7.8} ${16 + (i * 7) % 18})"/>`).join('')}`, 44);
+    const berry = inner(E('🍓')), blue = inner(E('🫐')), ban = coin('#fff0b0', '#f7e08a', 9);
+    const oatBall = (c) => S(`<circle cx="50" cy="50" r="42" fill="${c}" stroke="${sh(c, -0.25)}" stroke-width="4"/>${spread(16, 359, 32, oat)}${spread(4, 361, 24, raisin)}`);
+    const tacoBlack = L(`${inner(V.tacoBeef.h).replace(/#7b4a2d/gi, '#5a4256')}${[26, 54, 84, 116, 146, 172].map((x, i) => `<ellipse cx="${x}" cy="${i % 2 ? 26 : 40}" rx="10" ry="6.5" fill="#40304a" stroke="#241a2c" stroke-width="2" transform="rotate(${i * 40 - 60} ${x} ${i % 2 ? 26 : 40})"/>`).join('')}`, 70);
+    const side = (svg, x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})">${inner(svg)}</g>`;
+
+    Object.assign(V, {
+      chickpeas: { s: 'splat', n: 'chickpeas', h: can('#f2b84b', '🫘').replace(/<text[\s\S]*?<\/text>/, `<g transform="translate(29 30) scale(.42)">${spread(6, 301, 28, pea(11))}</g>`), d: { as: 'chickpeaPile' } },
+      chickpeaPile: { n: 'chickpeas', h: chickpeaPile },
+      blackBeans: { s: 'splat', n: 'black beans', h: can('#7a5a92', '🫘').replace(/<text[\s\S]*?<\/text>/, `<g transform="translate(29 30) scale(.42)">${spread(6, 303, 28, bean('#40304a'))}</g>`), d: { as: 'blackBeanPile' } },
+      blackBeanPile: { n: 'black beans', h: blackPile },
+      tahini: { s: 'splat', n: 'tahini', h: jar('#ecd9ae', '#8a6236', '🫙'), d: { as: 'tahiniZig' } },
+      pbDollop: { h: dollop('#c98f52') },
+      tahiniZig: { h: tahiniZig },
+      carrotSticks: { n: 'carrot', h: carrotSticks },
+      hummusMix: { h: blob('#ecd3a0', swirl('#c9a662')) },
+      hummusServe: { s: 'thud', n: 'hummus', h: hummusServe },
+      hummusPlate: { h: plateWrap(put(hummusServe, 25, 25, 0.5) + put(carrotSticks, 4, 8, 0.36, -10) + put(cukes, 60, 8, 0.36, 10) + put(cukes, 4, 58, 0.36) + put(carrotSticks, 60, 58, 0.36)) },
+      falafelMix: { h: blob('#c9c07a', spread(12, 363, 32, dot(['#7aa04a', '#eccb86', '#a89a52'], 3.4))) },
+      falafel: { s: 'thud', n: 'falafel', h: falafel, r: falafelRaw },
+      pita: { s: 'thud', n: 'pita', h: pita('#eccf93') },
+      falafelPita: { h: S(put(pita('#eccf93'), 2, 2, 0.96) + put(V.lettuceBits.h, 18, 18, 0.62) + put(falafel, 22, 24, 0.3) + put(falafel, 50, 26, 0.3) + put(falafel, 35, 50, 0.3) + put(V.tomatoBits.h, 40, 44, 0.42) + put(tahiniZig, 18, 20, 0.64)) },
+      tofuCrisp: { n: 'tofu', h: S(spread(8, 211, 28, dice(['#eec57a', '#e3b05a'], 14))), r: V.tofuCubes.h },
+      broccoliBits: { n: 'broccoli', h: S(spread(6, 365, 27, floret(1.15))) },
+      stirFry: { s: 'splat', n: 'tofu and veggies', h: blob('#c98a3c', stirBits) },
+      stirFryPlate: { h: plateWrap(put(V.riceMound.h, 8, 22, 0.52) + put(blob('#c98a3c', stirBits), 38, 24, 0.56)) },
+      chickCurry: { h: fill('#e8a33a', 1, curryBits) },
+      chickCurryBowl: { h: bowlWrap(put(S(`<circle cx="50" cy="50" r="50" fill="#e8a33a"/>${curryBits}`), 14, 14, 0.72) + put(V.riceMound.h, 30, 30, 0.4)) },
+      tacoBeans: { h: tacoBlack, ar: 0.35 },
+      beanTacos: { h: S(side(tacoBlack, 11, 20, 0.39) + side(V.tacoLettuce.h, 8, 14, 0.42) + side(V.tacoTomato.h, 11, 17, 0.39) + side(V.tacoShell.h, 4, 34, 0.46) + put(V.limeWedge.h, 64, 70, 0.3)) },
+      avoMash: { h: blob('#a9cf5a', swirl('#7da635') + spread(10, 353, 32, dot(['#cfe58a', '#8bb53f'], 4))) },
+      avoSpread: { s: 'splat', n: 'avocado', h: avoSpread },
+      avoToast: { h: S(put(V.slice.h, 0, 0, 1) + put(avoSpread, 0, 0, 1) + put(V.capreseTomato.h, 32, 26, 0.24) + put(V.capreseTomato.h, 48, 50, 0.24)) },
+      smoothieMix: { h: smoothie() },
+      smoothieBowl: { h: bowlWrap(put(smoothie(), 14, 14, 0.72) + put(S(berry), 24, 26, 0.22) + put(S(berry), 40, 18, 0.22) + put(S(blue), 56, 28, 0.2) + put(S(blue), 62, 44, 0.2) + ban(34, 60, 0) + ban(48, 68, 0) + put(S(granolaBits), 40, 40, 0.24)) },
+      oats: { s: 'poof', n: 'oats', h: sack('#d9b06a', '🌾'), d: { as: 'oatPile' } },
+      oatPile: { h: S(spread(26, 367, 34, oat)) },
+      raisins: { s: 'shake', n: 'raisins', h: box('#8e4a7a', '🍇'), d: { as: 'raisinBits' } },
+      raisinBits: { h: S(spread(10, 369, 30, raisin)) },
+      oatDough: { h: blob('#d2a45c', spread(26, 371, 36, oat) + spread(8, 373, 32, raisin)) },
+      oatBite: { s: 'thud', n: 'oat bites', h: oatBall('#cf9f55') },
+      oatBites: { h: plateWrap([[28, 32], [52, 24], [66, 46], [40, 50], [22, 56], [52, 66]].map(([x, y]) => put(oatBall('#cf9f55'), x - 13, y - 11, 0.28)).join('')) },
+      granola: { s: 'crunch', n: 'granola', h: sack('#c98a3c', '🥣'), d: { as: 'granolaBits' } },
+      granolaBits: { h: S(granolaBits) },
+      granolaLayer: { h: granolaLayer, ar: 0.22, sink: 0.12 },
+      granolaMix: { h: blob('#c98f42', spread(30, 375, 37, oat) + spread(8, 377, 32, dot(['#8a5a2b'], 3.6))), r: blob('#ecd9ae', spread(30, 375, 37, oat) + spread(8, 377, 32, dot(['#d9a85a'], 3.6))) },
+      parfait: { h: S(`<path d="M24 12 H76 L70 84 Q69 92 61 92 H39 Q31 92 30 84Z" fill="#eaf7ff" stroke="#8fc5e8" stroke-width="3" stroke-linejoin="round"/><path d="M31 74 H69 L68 84 Q67 89 61 89 H39 Q33 89 32 84Z" fill="#fffdf8"/><path d="M30 60 H70 L69 74 H31Z" fill="#f0493a"/><path d="M29 48 H71 L70 60 H30Z" fill="#d9a855"/><path d="M28 28 H72 L71 48 H29Z" fill="#fffdf8"/>${[36, 46, 56, 64].map(x => `<circle cx="${x}" cy="67" r="1.6" fill="#ffe08a"/><ellipse cx="${x}" cy="54" rx="3.4" ry="2.2" fill="#f7e8c4"/>`).join('')}${put(S(berry), 30, 6, 0.28)}${put(S(blue), 50, 10, 0.22)}`) },
+
+      vegMash: { h: blob('#a9814a', spread(9, 379, 32, black) + spread(9, 381, 34, dice(['#ffd84a', '#7cc46a', '#ff9a3c'], 7))) },
+      vegPatty: { s: 'thud', n: 'veggie burger', h: vegPatty('#8a6236'), r: vegPatty('#b98f57') },
+      vegPattySide: { h: vegPattySide, ar: 0.21, sink: 0.12 },
+      avoSide: { h: avoSide, ar: 0.13, sink: 0.1 },
+      vegBurger: { h: S(side(bunBottom, 6, 70, 0.44) + side(vegPattySide, 6, 55, 0.44) + side(V.tomatoSide.h, 9, 46, 0.41) + side(V.lettuceSide.h, 5, 37, 0.45) + side(bunTop, 6, 6, 0.44)) },
+      shakshuka: { h: S(`<circle cx="50" cy="50" r="47" fill="#3b4250" stroke="#252a34" stroke-width="3"/><circle cx="50" cy="50" r="40" fill="#dd4a30"/><g transform="translate(50 50) scale(.8) translate(-50 -50)">${shakBits}</g>${put(S(egg), 18, 20, 0.34)}${put(S(egg), 50, 26, 0.34)}${put(S(egg), 30, 50, 0.34)}${spread(6, 383, 30, leaf(['#3f9d2a'], 0.5))}`) },
+      pepperSeeds: { n: 'pepper', h: cupArt(`<circle cx="50" cy="50" r="17" fill="#f7e2b0" stroke="#d9b56a" stroke-width="2"/>${spread(12, 385, 15, dot(['#fffbe8'], 3))}`) },
+      pepperCup: { s: 'thud', n: 'red pepper', h: cupArt('') },
+      stuffing: { s: 'splat', n: 'filling', h: stuffDisc },
+      stuffMix: { h: blob('#e8c98a', spread(26, 387, 36, grain('#fffdf6')) + spread(8, 389, 33, black) + spread(8, 391, 34, dice(['#ff6b5b', '#ffd84a'], 9))) },
+      stuffedPeppers: { h: plateWrap([[7, 18], [49, 18], [28, 50]].map(([x, y]) => put(cupArt(stuffing), x, y, 0.44) + put(cheeseMelt, x + 11, y + 11, 0.22)).join('')) },
+      brocSoupFill: { h: fill('#f3dc94', 1, soupBits) },
+      brocSoup: { h: fill('#f5c451', 1, soupBits) },
+      brocSoupBowl: { h: bowlWrap(put(S(`<circle cx="50" cy="50" r="50" fill="#f5c451"/>${soupBits}`), 14, 14, 0.72)) },
+      vegBroth: { s: 'pour', n: 'veggie broth', h: V.chickenBroth.h.replace(/🐔|🐓|🐥|🍗/g, '🥕'), d: { as: 'broth', at: 'fill' } },
+      risotto: { h: risottoArt },
+      risottoBowl: { h: bowlWrap(put(risottoArt, 13, 13, 0.74) + spread(3, 393, 12, leaf(['#3f9d2a'], 0.5))) },
+      feta: { s: 'thud', n: 'feta cheese', h: S('<path d="M12 40 L58 22 L90 36 L44 56Z" fill="#fff" stroke="#d3ccb8" stroke-width="3" stroke-linejoin="round"/><path d="M12 40 L44 56 V82 L12 64Z" fill="#f3efe2" stroke="#d3ccb8" stroke-width="3" stroke-linejoin="round"/><path d="M44 56 L90 36 V60 L44 82Z" fill="#e8e2cf" stroke="#d3ccb8" stroke-width="3" stroke-linejoin="round"/><g fill="#d3ccb8"><circle cx="42" cy="38" r="2.4"/><circle cx="60" cy="34" r="2"/><circle cx="26" cy="58" r="2.4"/><circle cx="66" cy="58" r="2.4"/></g>') },
+      fetaCubes: { n: 'feta cheese', h: S(spread(7, 395, 28, fetaDice)) },
+      greekMix: { h: S(greekBits) },
+      greekSalad: { h: bowlWrap(put(S(greekBits + spread(6, 405, 28, fetaDice)), 6, 6, 0.88)) },
+      eggplantCrisp: { s: 'thud', n: 'eggplant', h: crisp('#dc9a3c'), r: crisp('#f1e2bd') },
+      eggplantBake: { h: S(`<rect x="3" y="10" width="94" height="82" rx="14" fill="#e2703a" stroke="#b34f22" stroke-width="3"/>${put(bakeTop, 11, 15, 0.78)}`) },
+    });
+  }
+
   window.ART = { V, VESSEL, OVEN, FREEZER, chef, E, S, ICON };
 })();
